@@ -1,0 +1,36 @@
+# Job de commande Azure ML (CLI v2) : entraînement Ridge sur l'or partagé, calcul serverless.
+# À valider en répétition (G11) ; version de l'environnement figée à J-14 (G7).
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+type: command
+display_name: urgence-ridge
+experiment_name: atelier2-urgence
+description: Références (veille, j-7) et Ridge ; MAE globales et par site en validation et en test.
+
+# Racine du dépôt ; .amlignore limite l'envoi à src/ et azureml/src/.
+code: ..
+command: >-
+  python azureml/src/train.py
+  --gold ${{inputs.gold}}
+  --alpha ${{inputs.alpha}}
+  --output-dir ./outputs
+
+inputs:
+  gold:
+    type: uri_file
+    # Data asset partagé enregistré par scripts/organisateur/Enregistrer-DataAsset.ps1 ; version explicite.
+    path: azureml:gold_urgence:1
+  alpha: 1.0
+
+# Environnement du registre à version explicite, jamais une étiquette mobile ; remplacer VERSION_FIGEE à J-14 (G7).
+environment: azureml://registries/azureml/environments/sklearn-1.5/versions/VERSION_FIGEE
+
+# Aucun compute : serverless.
+resources:
+  instance_type: Standard_DS3_v2
+  instance_count: 1
+
+queue_settings:
+  job_tier: standard
+
+identity:
+  type: user_identity

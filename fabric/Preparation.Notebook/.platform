@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Preparation",
+    "description": "Notebook Python de solution généré par scripts/construire_notebooks.py. À valider en répétition (G11)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4c9f6e3b-0a7d-4b2c-9e48-7f1b3c5d6e44"
+  }
+}

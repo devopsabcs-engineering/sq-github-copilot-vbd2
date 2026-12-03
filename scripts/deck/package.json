@@ -1,0 +1,16 @@
+{
+  "name": "atelier-donnees-deck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Génère le deck PPTX et le storyboard de l'atelier données à partir d'une structure de données unique.",
+  "type": "module",
+  "scripts": {
+    "build": "node build-deck.mjs"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

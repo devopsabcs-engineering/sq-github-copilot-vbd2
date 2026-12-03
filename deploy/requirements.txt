@@ -1,0 +1,3 @@
+# Dépendances du déploiement Fabric ; versions candidates à confirmer en G6 et G11.
+fabric-cicd==1.5.0
+azure-identity==1.25.1

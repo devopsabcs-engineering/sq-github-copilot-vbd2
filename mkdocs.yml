@@ -1,0 +1,57 @@
+site_name: "Atelier GitHub Copilot : Fabric as code et ML classique"
+site_description: Atelier d'une journée en français sur GitHub Copilot, Fabric as code, la dépersonnalisation et l'apprentissage automatique classique.
+docs_dir: docs/fr
+site_dir: site
+strict: true
+
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - toc:
+      permalink: true
+
+nav:
+  - Accueil: index.md
+  - Agenda: agenda.md
+  - Préparation: preflight.md
+  - Gouvernance: gouvernance.md
+  - Glossaire: glossaire.md
+  - Cours:
+      - Storyboard: cours/storyboard.md
+  - Labs:
+      - Vue d'ensemble: labs/index.md
+      - "F1 : Fabric as code": labs/01-fabric-as-code.md
+      - "F2 : bronze et profilage": labs/02-bronze-profilage.md
+      - "F3 : argent, MERGE et or": labs/03-argent-merge-or.md
+      - "F4 : entraînement Fabric et Azure ML": labs/04-entrainement-fabric-azureml.md
+      - "F5 : rejeu et consommation": labs/05-rejeu-consommation.md
+      - "F6 : nettoyage": labs/06-nettoyage.md
+  - Démonstrations:
+      - Modèle sémantique et requête SQL: demo/modele-semantique.md
+      - MCP Fabric en documentation: demo/mcp-fabric.md
+  - Animation:
+      - Notes d'animation: animation/notes.md
+      - Points go/no-go: animation/go-no-go.md
+      - Contingence: animation/contingence.md
+  - Évaluation:
+      - Quiz: evaluation/quiz.md
+      - Mon cas: evaluation/mon-cas.md
+      - Suivi: evaluation/suivi.md

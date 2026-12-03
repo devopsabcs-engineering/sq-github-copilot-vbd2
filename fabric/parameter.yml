@@ -1,0 +1,22 @@
+# Paramètres fabric-cicd de la solution : remplace les identifiants fictifs des notebooks et du modèle sémantique.
+# À valider en répétition (G11) : syntaxe des remplacements dynamiques avec la version figée de fabric-cicd.
+find_replace:
+  # Lakehouse par défaut des notebooks.
+  - find_value: "00000000-0000-0000-0000-000000000001"
+    replace_value:
+      LAB: "$items.Lakehouse.Urgence.$id"
+    item_type: "Notebook"
+  # Workspace du Lakehouse par défaut.
+  - find_value: "00000000-0000-0000-0000-000000000002"
+    replace_value:
+      LAB: "$workspace.$id"
+    item_type: "Notebook"
+  # Point de terminaison SQL du Lakehouse pour le modèle Direct Lake (démonstration animateur).
+  - find_value: "SQL_ENDPOINT_A_REMPLACER"
+    replace_value:
+      LAB: "$items.Lakehouse.Urgence.$sqlendpoint"
+    item_type: "SemanticModel"
+  - find_value: "SQL_ENDPOINT_ID_A_REMPLACER"
+    replace_value:
+      LAB: "$items.Lakehouse.Urgence.$sqlendpointid"
+    item_type: "SemanticModel"

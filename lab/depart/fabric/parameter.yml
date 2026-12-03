@@ -1,0 +1,13 @@
+# Paramètres fabric-cicd du dossier de départ : remplace les identifiants fictifs des notebooks.
+# À valider en répétition (G11) : syntaxe des remplacements dynamiques avec la version figée de fabric-cicd.
+find_replace:
+  # Lakehouse par défaut du notebook Preparation.
+  - find_value: "00000000-0000-0000-0000-000000000001"
+    replace_value:
+      LAB: "$items.Lakehouse.Urgence.$id"
+    item_type: "Notebook"
+  # Workspace du Lakehouse par défaut.
+  - find_value: "00000000-0000-0000-0000-000000000002"
+    replace_value:
+      LAB: "$workspace.$id"
+    item_type: "Notebook"

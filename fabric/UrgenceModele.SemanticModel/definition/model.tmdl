@@ -1,0 +1,7 @@
+/// Modèle Direct Lake minimal sur la table or ; démonstration animateur seulement.
+model Model
+    culture: fr-CA
+    defaultPowerBIDataSourceVersion: powerBI_V3
+    sourceQueryCulture: fr-CA
+
+ref table gold_urgence

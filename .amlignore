@@ -1,0 +1,8 @@
+# Envoi du code du job Azure ML : seulement src/ et azureml/src/ (aucune donnée, aucun site, aucun notebook).
+/*
+!/src/
+!/azureml/
+/azureml/*
+!/azureml/src/
+**/__pycache__/
+**/*.pyc

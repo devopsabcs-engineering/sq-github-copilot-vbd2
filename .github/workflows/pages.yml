@@ -1,0 +1,59 @@
+name: pages
+
+# Déclenchement manuel seulement, en attendant l'autorisation de publication (DD-02).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Installer Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Installer les dépendances figées
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Construire le site en mode strict
+        run: mkdocs build --strict
+
+      - name: Contrôler le paquet publiable avec la liste de termes
+        env:
+          TERMES_INTERDITS: ${{ secrets.TERMES_INTERDITS }}
+        # Échec fermé : sans le secret TERMES_INTERDITS, la publication est refusée.
+        run: python scripts/publication/verifier_paquet.py site
+
+      - name: Téléverser le site construit
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

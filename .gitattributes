@@ -1,0 +1,10 @@
+# Fins de ligne LF pour tous les fichiers texte, quel que soit le poste.
+* text=auto eol=lf
+
+# Points de contrôle CSV : empreintes SHA-256 de data/provenance.md calculées sur LF.
+*.csv text eol=lf
+
+# Fichiers binaires : aucune conversion.
+*.pptx binary
+*.png binary
+*.pyc binary

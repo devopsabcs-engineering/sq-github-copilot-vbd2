@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "Urgence",
+    "description": "Lakehouse du binôme : fichiers bronze et tables argent et or. À valider en répétition (G11)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1f0c8a52-6b3e-4d7a-9c21-5e8f0a7b3d11"
+  }
+}

@@ -1,0 +1,7 @@
+/// Connexion au point de terminaison SQL du Lakehouse ; valeurs remplacées par fabric/parameter.yml.
+expression DatabaseQuery =
+        let
+            database = Sql.Database("SQL_ENDPOINT_A_REMPLACER", "SQL_ENDPOINT_ID_A_REMPLACER")
+        in
+            database
+    lineageTag: 7f2c9b6e-3d0a-4e5f-81b7-0c4e6f8a9b77

@@ -1,0 +1,58 @@
+/// Table or de l'atelier 2 en mode Direct Lake.
+table gold_urgence
+    lineageTag: 8a3d0c7f-4e1b-4f60-92c8-1d5f7a9b0c88
+
+    measure 'Visites moyennes' = AVERAGE(gold_urgence[target])
+        formatString: 0.0
+
+    column visit_date
+        dataType: string
+        sourceColumn: visit_date
+        summarizeBy: none
+
+    column site_code
+        dataType: string
+        sourceColumn: site_code
+        summarizeBy: none
+
+    column day_index
+        dataType: int64
+        sourceColumn: day_index
+        summarizeBy: none
+
+    column weekday
+        dataType: int64
+        sourceColumn: weekday
+        summarizeBy: none
+
+    column lag1
+        dataType: int64
+        sourceColumn: lag1
+        summarizeBy: none
+
+    column lag7
+        dataType: int64
+        sourceColumn: lag7
+        summarizeBy: none
+
+    column mean_7d
+        dataType: double
+        sourceColumn: mean_7d
+        summarizeBy: none
+
+    column target
+        dataType: int64
+        sourceColumn: target
+        summarizeBy: sum
+
+    column target_row_version
+        dataType: int64
+        sourceColumn: target_row_version
+        summarizeBy: none
+
+    partition gold_urgence = entity
+        mode: directLake
+        source
+            entityName: gold_urgence
+            schemaName: dbo
+            expressionSource: DatabaseQuery

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "UrgenceModele",
+    "description": "Modèle Direct Lake minimal sur la table or, démonstration animateur (R23). À valider en répétition (G11)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6e1b8a5d-2c9f-4d4e-b06a-9b3d5e7f8a66"
+  }
+}

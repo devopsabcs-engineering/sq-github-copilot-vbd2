@@ -1,0 +1,42 @@
+# Démonstration animateur : publication des définitions Fabric de la solution avec fabric-cicd.
+# À valider en répétition (G11) : connexion de service à fédération d'identité et droits sur le workspace.
+trigger: none
+pr: none
+
+parameters:
+  - name: repositoryDirectory
+    displayName: Dossier des définitions Fabric
+    type: string
+    default: fabric
+    values:
+      - fabric
+      - lab/depart/fabric
+
+variables:
+  # Variables définies dans la bibliothèque du projet, jamais dans ce fichier.
+  - group: fabric-demo
+
+pool:
+  vmImage: ubuntu-24.04
+
+steps:
+  - checkout: self
+    fetchDepth: 1
+
+  - task: UsePythonVersion@0
+    displayName: Python 3.11
+    inputs:
+      versionSpec: "3.11"
+
+  - task: AzureCLI@2
+    displayName: Publier avec fabric-cicd
+    inputs:
+      azureSubscription: $(serviceConnectionName)
+      scriptType: bash
+      scriptLocation: inlineScript
+      inlineScript: |
+        set -euo pipefail
+        python -m pip install --disable-pip-version-check -r deploy/requirements.txt
+        python deploy/deploy.py \
+          --workspace-id "$(fabricWorkspaceId)" \
+          --repository-directory "${{ parameters.repositoryDirectory }}"

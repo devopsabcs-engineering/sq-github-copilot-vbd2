@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Lakehouse",
+    "displayName": "Urgence",
+    "description": "Lakehouse de solution : fichiers bronze et tables argent et or. À valider en répétition (G11)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "3b8e5d2a-9f6c-4a1b-8d37-6e0a2b4c5d33"
+  }
+}

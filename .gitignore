@@ -1,0 +1,23 @@
+# Site construit
+site/
+
+# Environnements Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Dépendances Node du générateur de deck
+node_modules/
+
+# Sorties locales de azureml/src/train.py
+outputs/
+
+# Données générées localement, jamais versionnées
+data/generated/
+
+# Fichiers locaux et listes de contrôle hors dépôt
+*.local.*
+termes-interdits.txt
+
+# Configuration locale Azure ML
+.azureml/

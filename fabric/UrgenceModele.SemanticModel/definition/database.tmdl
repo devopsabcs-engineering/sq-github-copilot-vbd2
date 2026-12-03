@@ -1,0 +1,3 @@
+/// À valider en répétition (G11) : niveau de compatibilité et indentation par espaces acceptés par Fabric.
+database
+    compatibilityLevel: 1604

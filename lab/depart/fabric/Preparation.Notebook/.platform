@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "Preparation",
+    "description": "Notebook Python de départ : cellules à compléter et cellules de test fournies. À valider en répétition (G11)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2a7d4c19-8e5b-4f3a-b6d0-7c9e1f2a4b22"
+  }
+}

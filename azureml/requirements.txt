@@ -1,0 +1,5 @@
+# Dépendances de l'exécution locale de train.py (--local) ; le paquet urgence_synth n'est pas installé.
+numpy==2.3.5
+pandas==2.3.3
+scikit-learn==1.7.2
+mlflow-skinny==2.22.0

@@ -1,0 +1,2 @@
+# Points de contrôle versionnés : empreintes SHA-256 calculées sur des fins de ligne LF.
+*.csv text eol=lf

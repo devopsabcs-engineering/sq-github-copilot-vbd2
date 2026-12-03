@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "ArgentMergeSpark",
+    "description": "Repli Spark SQL MERGE INTO pour la fusion du lot 2. À valider en répétition (G11)."
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5d0a7f4c-1b8e-4c3d-af59-8a2c4d6e7f55"
+  }
+}
