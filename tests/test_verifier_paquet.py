@@ -140,6 +140,11 @@ def test_terme_interdit_jamais_affiche(tmp_path):
     assert FORBIDDEN_TERM not in result.stdout + result.stderr
 
 
+@pytest.mark.parametrize("line", ["Terme Établi Fictif", "terme-etabli-fictif", "TERME_ETABLI.fictif", "terme  établi fictif"])
+def test_terme_insensible_aux_accents_et_separateurs(line):
+    assert [f.rule for f in verifier.scan_text("f.txt", line, ["Terme établi fictif"])] == ["terme interdit n° 1"]
+
+
 def test_liste_absente_echec_ferme(tmp_path):
     (tmp_path / "ok.html").write_text("<p>Fictif</p>")
     absent = tmp_path / "absent.txt"

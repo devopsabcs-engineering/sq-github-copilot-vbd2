@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -102,8 +103,15 @@ def _email_allowed(domain: str, vendor: bool = False) -> bool:
     return domain.rsplit(".", 1)[-1] in FILE_EXTENSIONS_NOT_DOMAINS
 
 
+def _fold(value: str) -> str:
+    """Minuscules sans accents ; tirets, points, soulignés et espaces ramenés à une espace."""
+    decomposed = unicodedata.normalize("NFKD", value)
+    stripped = "".join(c for c in decomposed if not unicodedata.combining(c))
+    return re.sub(r"[\s\-_.]+", " ", stripped.lower())
+
+
 def scan_text(location: str, text: str, terms: list[str]) -> Iterator[Finding]:
-    lowered_terms = [t.lower() for t in terms]
+    lowered_terms = [_fold(t) for t in terms]
     vendor = location.startswith(VENDOR_PREFIX)
     for line_no, line in enumerate(text.splitlines(), start=1):
         for match in GUID_RE.finditer(line):
@@ -116,7 +124,7 @@ def scan_text(location: str, text: str, terms: list[str]) -> Iterator[Finding]:
             yield Finding(location, line_no, "identifiant interdit (4 lettres et 8 chiffres)")
         if USER_PATH_RE.search(line):
             yield Finding(location, line_no, "chemin de profil utilisateur")
-        lowered = line.lower()
+        lowered = _fold(line)
         for index, term in enumerate(lowered_terms, start=1):
             if term in lowered:
                 yield Finding(location, line_no, f"terme interdit n° {index}")
